@@ -47,3 +47,34 @@ def criar_controle():
     return registrar, ver_total, ver_por_categoria, ver_resumo
 
 registrar, ver_total, ver_por_categoria, ver_resumo = criar_controle()
+while True:
+    print('===== CONTROLE DE GASTOS =====')
+    print('[1] Registrar gasto')
+    print('[2] Ver total')
+    print('[3] Ver por categoria')
+    print('[4] Ver resumo')
+    print('[5] Sair')
+
+    opcao = input('Escolha uma opção: ')
+
+    if opcao == '1':
+        descricao = input('Descrição: ')
+        valor = float(input('Valor: '))
+        categoria = input('Categoria: ')
+        registrar(descricao, valor, categoria)
+
+    elif opcao == '2':
+        ver_total()
+
+    elif opcao == '3':
+        categoria = input('Categoria: ')
+        ver_por_categoria(categoria)
+
+    elif opcao == '4':
+        ver_resumo()
+
+    elif opcao == '5':
+        break
+
+    else:
+        print('Opção inválida!')
