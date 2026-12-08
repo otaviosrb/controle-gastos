@@ -1,9 +1,12 @@
+import os
+
 MOEDA = 'R$'
 def criar_controle():
     gastos = []
     total = 0
 
     def registrar(descricao, valor, categoria="outros"):
+        os.system('cls')
         nonlocal total
 
         if valor > 0:
@@ -14,9 +17,18 @@ def criar_controle():
             print('Digite um valor válido!')
 
     def ver_total():
+        os.system('cls')
         print(f'Total gasto: {MOEDA} {total:.2f}')
 
+    def ver_categorias():
+        categorias = []
+        for gasto in gastos:
+            if gasto['categoria'] not in categorias:
+                categorias.append(gasto['categoria'])
+        return categorias
+
     def ver_por_categoria(categoria):
+        os.system('cls')
         total_categoria = 0
         
         for gasto in gastos:
@@ -26,15 +38,13 @@ def criar_controle():
         print(f'Total em {categoria}: {MOEDA} {total_categoria:.2f}')
 
     def ver_resumo():
+        os.system('cls')
         print(f'Total gasto: {MOEDA} {total:.2f}')
         print('Gastos:')
         for i, gasto in enumerate(gastos, start=1):
             print(f'{i}. {gasto["descricao"]} - {gasto["categoria"]} - {MOEDA} {gasto["valor"]:.2f}')
         print('Por categoria: ')
-        categorias = []
-        for gasto in gastos:
-            if gasto['categoria'] not in categorias:
-                categorias.append(gasto["categoria"])
+        categorias = ver_categorias()
         
         for categoria in categorias:
             total_categoria = 0
@@ -43,38 +53,50 @@ def criar_controle():
                     total_categoria += gasto['valor']
             print(f'{categoria}: {MOEDA} {total_categoria:.2f}')
 
-
-    return registrar, ver_total, ver_por_categoria, ver_resumo
-
-registrar, ver_total, ver_por_categoria, ver_resumo = criar_controle()
-while True:
-    print('===== CONTROLE DE GASTOS =====')
-    print('[1] Registrar gasto')
-    print('[2] Ver total')
-    print('[3] Ver por categoria')
-    print('[4] Ver resumo')
-    print('[5] Sair')
-
-    opcao = input('Escolha uma opção: ')
-
-    if opcao == '1':
+    def ver_menu_entrada():
+        print('===== CONTROLE DE GASTOS =====')
+        print('[1] Registrar gasto')
+        print('[2] Ver total')
+        print('[3] Ver por categoria')
+        print('[4] Ver resumo')
+        print('[5] Sair')
+        opcao = input('Escolha uma opção: ')
+        return opcao
+    
+    def registrar_menu():
         descricao = input('Descrição: ')
         valor = float(input('Valor: '))
-        categoria = input('Categoria: ')
+        categoria = input('Categoria: ') or 'outros'
         registrar(descricao, valor, categoria)
-
-    elif opcao == '2':
-        ver_total()
-
-    elif opcao == '3':
+    
+    def ver_por_categoria_menu():
+        categorias = ver_categorias()
+        if not categorias:
+            os.system('cls')
+            print('Nenhuma categoria registrada!')
+            return
+        print('Categorias disponíveis: ')
+        print(*categorias, sep='\n')
         categoria = input('Categoria: ')
         ver_por_categoria(categoria)
 
-    elif opcao == '4':
-        ver_resumo()
+    return registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias
 
-    elif opcao == '5':
+registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_pelo_menu, ver_por_categoria_menu, ver_categorias = criar_controle()
+
+while True:
+    opcao = ver_menu_entrada()
+    if opcao == '5':
         break
+    comandos = {
+        '1': registrar_pelo_menu,
+        '2': ver_total,
+        '3': ver_por_categoria_menu,
+        '4': ver_resumo,
+    }
 
-    else:
+    comando = comandos.get(opcao)
+    if comando is None:
         print('Opção inválida!')
+    else:
+        comando()
