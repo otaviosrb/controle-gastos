@@ -1,5 +1,5 @@
-import enum
 import os, json
+from functools import reduce
 
 MOEDA = 'R$'
 CAMINHO_ARQUIVO = 'gastos.json'
@@ -58,14 +58,12 @@ def criar_controle():
         print('Gastos:')
         for i, gasto in enumerate(gastos, start=1):
             print(f'{i}. {gasto["descricao"]} - {gasto["categoria"]} - {MOEDA} {gasto["valor"]:.2f}')
-        print('Por categoria: ')
+        print('\nPor categoria: ')
         categorias = ver_categorias()
-        
+
         for categoria in categorias:
-            total_categoria = 0
-            for gasto in gastos:
-                if gasto['categoria'] == categoria:
-                    total_categoria += gasto['valor']
+            gastos_categoria = filter(lambda gasto: gasto['categoria'] == categoria, gastos)
+            total_categoria = reduce(lambda total, gasto: total + gasto['valor'], gastos_categoria, 0)
             print(f'{categoria}: {MOEDA} {total_categoria:.2f}')
 
     def ver_menu_entrada():
@@ -129,14 +127,14 @@ def criar_controle():
 
     return registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu
 
-registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_pelo_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu = criar_controle()
+registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu = criar_controle()
 
 while True:
     opcao = ver_menu_entrada()
     if opcao == '6':
         break
     comandos = {
-        '1': registrar_pelo_menu,
+        '1': registrar_menu,
         '2': ver_total,
         '3': ver_por_categoria_menu,
         '4': ver_resumo,
