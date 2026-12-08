@@ -1,9 +1,22 @@
-import os
+import os, json
 
 MOEDA = 'R$'
+CAMINHO_ARQUIVO = 'gastos.json'
+def salvar(gastos, caminho_arquivo):
+    with open(caminho_arquivo, 'w', encoding='utf8') as arquivo:
+        json.dump(gastos, arquivo, indent=2)
+
+def ler(caminho_arquivo):
+    try:
+        with open(caminho_arquivo, 'r', encoding='utf8') as arquivo:
+            dados = json.load(arquivo)
+            return dados
+    except FileNotFoundError:
+        return []
+
 def criar_controle():
-    gastos = []
-    total = 0
+    gastos = ler(CAMINHO_ARQUIVO)
+    total = sum(gasto['valor'] for gasto in gastos)
 
     def registrar(descricao, valor, categoria="outros"):
         os.system('cls')
@@ -12,6 +25,7 @@ def criar_controle():
         if valor > 0:
             total += valor
             gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
+            salvar(gastos, CAMINHO_ARQUIVO)
             print(f'{descricao} registrado: {MOEDA} {valor:.2f}')
         else:
             print('Digite um valor válido!')
