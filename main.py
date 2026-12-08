@@ -81,7 +81,12 @@ def criar_controle():
     
     def registrar_menu():
         descricao = input('Descrição: ')
-        valor = float(input('Valor: '))
+        try:
+            valor = float(input('Valor: '))
+        except ValueError:
+            os.system('cls')
+            print('Valor inválido!')
+            return
         categoria = input('Categoria: ') or 'outros'
         registrar(descricao, valor, categoria)
     
@@ -99,6 +104,7 @@ def criar_controle():
     def apagar_gasto(num_gasto):
         nonlocal total
         if num_gasto < 1 or num_gasto > len(gastos):
+            os.system('cls')
             print('Número inválido!')
             return
         total -= gastos[num_gasto - 1]['valor']
@@ -113,8 +119,13 @@ def criar_controle():
         print('Gastos:')
         for i, gasto in enumerate(gastos, start=1):
             print(f'{i}. {gasto['descricao']} - {gasto['categoria']} - {MOEDA}{gasto['valor']:.2f}')
-        num_gasto = int(input('Digite o número do gasto que deseja apagar: '))
-        apagar_gasto(num_gasto)
+        try:
+            num_gasto = int(input('Digite o número do gasto que deseja apagar: '))
+            apagar_gasto(num_gasto)
+        except ValueError:
+            os.system('cls')
+            print('Número inválido!')
+            return
 
     return registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu
 
@@ -134,6 +145,7 @@ while True:
 
     comando = comandos.get(opcao)
     if comando is None:
+        os.system('cls')
         print('Opção inválida!')
     else:
         comando()

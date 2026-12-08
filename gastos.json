@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "descricao": "churrasco",
+    "valor": 200.0,
+    "categoria": "mercado"
+  }
+]
