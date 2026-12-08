@@ -1,8 +1,7 @@
 # 💰 Controle de Gastos
 
 Projeto evolutivo em Python para registrar gastos e ver totais por categoria.
-Feito para praticar o que estou aprendendo no curso de Python e virar um item
-do meu portfólio para estágio. 🚀
+Feito para praticar o que estou aprendendo no curso de Python. 🚀
 
 Repositório: https://github.com/otaviosrb/controle-gastos
 
