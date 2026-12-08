@@ -23,13 +23,13 @@ def criar_controle():
         os.system('cls')
         nonlocal total
 
-        if valor > 0:
-            total += valor
-            gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
-            salvar(gastos, CAMINHO_ARQUIVO)
-            print(f'{descricao} registrado: {MOEDA} {valor:.2f}')
-        else:
-            print('Digite um valor válido!')
+        if valor <= 0:
+            print('Valor inválido!')
+            return
+        total += valor
+        gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
+        salvar(gastos, CAMINHO_ARQUIVO)
+        print(f'{descricao} registrado: {MOEDA} {valor:.2f}')
 
     def ver_total():
         os.system('cls')
@@ -54,7 +54,7 @@ def criar_controle():
 
     def ver_resumo():
         os.system('cls')
-        print(f'Total gasto: {MOEDA} {total:.2f}')
+        print(f'Total gasto: {MOEDA} {total:.2f}\n')
         print('Gastos:')
         for i, gasto in enumerate(gastos, start=1):
             print(f'{i}. {gasto["descricao"]} - {gasto["categoria"]} - {MOEDA} {gasto["valor"]:.2f}')
@@ -65,6 +65,7 @@ def criar_controle():
             gastos_categoria = filter(lambda gasto: gasto['categoria'] == categoria, gastos)
             total_categoria = reduce(lambda total, gasto: total + gasto['valor'], gastos_categoria, 0)
             print(f'{categoria}: {MOEDA} {total_categoria:.2f}')
+        print()
 
     def ver_menu_entrada():
         print('===== CONTROLE DE GASTOS =====')
@@ -81,6 +82,10 @@ def criar_controle():
         descricao = input('Descrição: ')
         try:
             valor = float(input('Valor: '))
+            if valor <= 0:
+                os.system('cls')
+                print('Valor inválido!')
+                return
         except ValueError:
             os.system('cls')
             print('Valor inválido!')
