@@ -1,3 +1,4 @@
+import enum
 import os, json
 
 MOEDA = 'R$'
@@ -73,7 +74,8 @@ def criar_controle():
         print('[2] Ver total')
         print('[3] Ver por categoria')
         print('[4] Ver resumo')
-        print('[5] Sair')
+        print('[5] Apagar gasto')
+        print('[6] Sair')
         opcao = input('Escolha uma opção: ')
         return opcao
     
@@ -94,19 +96,40 @@ def criar_controle():
         categoria = input('Categoria: ')
         ver_por_categoria(categoria)
 
-    return registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias
+    def apagar_gasto(num_gasto):
+        nonlocal total
+        if num_gasto < 1 or num_gasto > len(gastos):
+            print('Número inválido!')
+            return
+        total -= gastos[num_gasto - 1]['valor']
+        gastos.pop(num_gasto - 1)
+        salvar(gastos, CAMINHO_ARQUIVO)
 
-registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_pelo_menu, ver_por_categoria_menu, ver_categorias = criar_controle()
+    def apagar_gasto_menu():
+        if not gastos:
+            print('Sem gastos registrados!')
+            return
+        os.system('cls')
+        print('Gastos:')
+        for i, gasto in enumerate(gastos, start=1):
+            print(f'{i}. {gasto['descricao']} - {gasto['categoria']} - {MOEDA}{gasto['valor']:.2f}')
+        num_gasto = int(input('Digite o número do gasto que deseja apagar: '))
+        apagar_gasto(num_gasto)
+
+    return registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu
+
+registrar, ver_total, ver_por_categoria, ver_resumo, ver_menu_entrada, registrar_pelo_menu, ver_por_categoria_menu, ver_categorias, apagar_gasto, apagar_gasto_menu = criar_controle()
 
 while True:
     opcao = ver_menu_entrada()
-    if opcao == '5':
+    if opcao == '6':
         break
     comandos = {
         '1': registrar_pelo_menu,
         '2': ver_total,
         '3': ver_por_categoria_menu,
         '4': ver_resumo,
+        '5': apagar_gasto_menu,
     }
 
     comando = comandos.get(opcao)
