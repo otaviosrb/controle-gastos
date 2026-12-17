@@ -8,5 +8,10 @@
     "descricao": "onibus",
     "valor": 20.0,
     "categoria": "transporte"
+  },
+  {
+    "descricao": "carona",
+    "valor": 85.0,
+    "categoria": "transporte"
   }
 ]
